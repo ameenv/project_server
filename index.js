@@ -4,6 +4,7 @@ const cors = require('cors')
 const router = require('./routes/route')
 require('./db/dbConnection')
 
+
 // create express server
 const pfServer = express()
 
@@ -16,10 +17,12 @@ pfServer.use(express.json())
 // routes
 pfServer.use(router)
 
+pfServer.use('/uploads', express.static('./uploads'))
+
 // create a port for server
 const PORT = process.env.PORT || 3000
 
-pfServer.listen(PORT, ()=>{
+pfServer.listen(PORT, () => {
     console.log(`pfServer running at port: ${PORT}`)
 })
 

@@ -12,11 +12,12 @@ const jwtMiddleware = (req, res, next) => {
 
         // userId - key added to 'req' object to access userId in projectController
         req.userId = jwtResponse.userId;
-        // 
+
+        // pass controll from middleware
         next()
     }
     catch(err){
-        res.status(401).json("authorization failed")
+        res.status(401).json(`authorization failed ${err}`)
     }
 }
 

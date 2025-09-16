@@ -1,3 +1,4 @@
+const projects = require('../model/projectModel')
 const users = require('../model/userModel')
 const jwt = require('jsonwebtoken')
 
@@ -33,12 +34,30 @@ exports.loginController = async (req, res) => {
         const existingUser = await users.findOne({email, password})
 
         if(existingUser){
+            // a token string is created when login is successfull and transfered to the client
             const token = jwt.sign({userId: existingUser._id}, process.env.JWT_PASSWORD)
             res.status(200).json({users : existingUser, token})
         }
         else {
             res.status(404).json("Invalid Email and password")
         }
+    } catch (error) {
+        res.status(401).json(error)
+    }
+}
+
+exports.userProfileController = async (req, res) => {
+    console.log("inside userProfileController");
+    
+    const userId = req.userId
+    const {username, email, password, github, linkedin, profilePic} = req.body
+    const uploadImg = req.file ? req.file.filename : profilePic
+    
+    try {
+        const updateUser = await users.findByIdAndUpdate({_id: userId}, {username, email, password, github, linkedin, profilePic: uploadImg}, {new: true})
+        await updateUser.save()
+        res.status(200).json(updateUser)
+
     } catch (error) {
         res.status(401).json(error)
     }
